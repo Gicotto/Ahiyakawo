@@ -1,0 +1,90 @@
+name: Tauri Release
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+# Builds Windows + macOS installers on tag push and publishes them (with the
+# updater's latest.json) to this repository's GitHub Release.
+#
+# Required repository secrets for signed auto-update artifacts:
+#   TAURI_SIGNING_PRIVATE_KEY           — minisign private key
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  — its password
+# (GITHUB_TOKEN is provided automatically by Actions.)
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - run: npm install
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Set version from tag
+        shell: bash
+        run: |
+          VERSION=$(echo "${GITHUB_REF_NAME#v}" | awk -F. '{printf "%d.%d.%d", $1, $2, $3}')
+          echo "Releasing version: $VERSION"
+          jq --arg v "$VERSION" '.version=$v' src-tauri/tauri.conf.json > tmp.json && mv tmp.json src-tauri/tauri.conf.json
+          jq --arg v "$VERSION" '.version=$v' package.json > tmp.json && mv tmp.json package.json
+          awk -v v="$VERSION" 'BEGIN{d=0} /^version = / && !d {sub(/"[^"]*"/, "\""v"\""); d=1} {print}' src-tauri/Cargo.toml > tmp.toml && mv tmp.toml src-tauri/Cargo.toml
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Ahiyakawo ${{ github.ref_name }}"
+          releaseDraft: false
+          prerelease: false
+
+  build-macos:
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - run: npm install
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Add universal macOS targets
+        run: |
+          rustup target add aarch64-apple-darwin
+          rustup target add x86_64-apple-darwin
+
+      - name: Set version from tag
+        shell: bash
+        run: |
+          VERSION=$(echo "${GITHUB_REF_NAME#v}" | awk -F. '{printf "%d.%d.%d", $1, $2, $3}')
+          echo "Releasing version: $VERSION"
+          jq --arg v "$VERSION" '.version=$v' src-tauri/tauri.conf.json > tmp.json && mv tmp.json src-tauri/tauri.conf.json
+          jq --arg v "$VERSION" '.version=$v' package.json > tmp.json && mv tmp.json package.json
+          awk -v v="$VERSION" 'BEGIN{d=0} /^version = / && !d {sub(/"[^"]*"/, "\""v"\""); d=1} {print}' src-tauri/Cargo.toml > tmp.toml && mv tmp.toml src-tauri/Cargo.toml
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "Ahiyakawo ${{ github.ref_name }}"
+          releaseDraft: false
+          prerelease: false
+          args: --target universal-apple-darwin

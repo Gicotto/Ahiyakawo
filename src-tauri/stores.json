@@ -1,0 +1,32 @@
+{
+  "1001": {
+    "name": "Springfield, IL",
+    "secure_ip": "10.0.10.0/24",
+    "store_ip": "10.0.11.0/24"
+  },
+  "1002": {
+    "name": "Riverside, CA",
+    "secure_ip": "10.0.12.0/24",
+    "store_ip": "10.0.13.0/24"
+  },
+  "1003": {
+    "name": "Fairview, TX",
+    "secure_ip": "10.0.14.0/24",
+    "store_ip": "10.0.15.0/24"
+  },
+  "1004": {
+    "name": "Greenville, OH",
+    "secure_ip": "10.0.16.0/24",
+    "store_ip": "10.0.17.0/24"
+  },
+  "1005": {
+    "name": "Kingston, NY",
+    "secure_ip": "10.0.18.0/24",
+    "store_ip": "10.0.19.0/24"
+  },
+  "1006": {
+    "name": "Ashford, WA",
+    "secure_ip": "10.0.20.0/24",
+    "store_ip": "10.0.21.0/24"
+  }
+}

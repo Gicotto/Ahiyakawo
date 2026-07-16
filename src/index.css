@@ -1,0 +1,215 @@
+:root {
+  /* Backgrounds */
+  --bg:        #080E18;
+  --surface:   #0F1826;
+  --card:      #162035;
+  --card2:     #1C2A42;
+
+  /* Accent */
+  --accent:    #00C4B4;
+  --soft:      #4DD9CC;
+  --glow:      rgba(0, 196, 180, 0.15);
+
+  /* Text */
+  --text:      #D6EEF0;
+  --muted:     #5A7A8A;
+  --dim:       #2A3D50;
+  --navy-hi:   #A8C4D4;
+
+  /* Status */
+  --green:     #3DCF8E;
+  --amber:     #E8A838;
+  --rose:      #E05C6A;
+
+  /* Borders */
+  --border:     rgba(0, 196, 180, 0.10);
+  --border-med: rgba(0, 196, 180, 0.20);
+  --border-hi:  rgba(0, 196, 180, 0.30);
+
+  /* Status subtle (for badge/alert backgrounds) */
+  --rose-subtle:   rgba(224, 92, 106, 0.13);
+  --rose-border:   rgba(224, 92, 106, 0.25);
+  --green-subtle:  rgba(61, 207, 142, 0.12);
+  --amber-subtle:  rgba(232, 168, 56, 0.14);
+  --dim-subtle:    rgba(42, 61, 80, 0.60);
+
+  /* Interactive hover backgrounds */
+  --hover:     rgba(0, 196, 180, 0.08);
+  --hover-med: rgba(0, 196, 180, 0.12);
+}
+
+/* ── Jira Dark theme ─────────────────────────────────────────────────────────
+   Direct port of endymion/app-platform-shell/src/styles/tokens/jira-dark.css.
+   ADS only has 3 surface levels; we collapse our 4-level scheme into them
+   (bg=surface, surface=raised, card=overlay, card2=overlay+1 step). */
+html[data-theme="jira-dark"] {
+  /* Surfaces — solid ADS values */
+  --bg:        #1F1F21;  /* ds-surface */
+  --surface:   #242528;  /* ds-surface-raised */
+  --card:      #2B2C2F;  /* ds-surface-overlay */
+  --card2:     #2F3033;  /* +1 step over overlay */
+
+  /* Primary — ADS brand blue */
+  --accent:    #669DF1;
+  --soft:      #8FB8F6;
+  --glow:      #1C2B42;  /* ds-background-selected — solid */
+
+  /* Text */
+  --text:      #CECFD2;
+  --muted:     #A9ABAF;
+  --dim:       #6E7075;  /* between muted and border */
+  --navy-hi:   #B3D0F8;
+
+  /* Status — ADS bold tokens */
+  --green:     #94C748;
+  --amber:     #FBC828;
+  --rose:      #F87168;
+
+  /* Borders — ADS uses opaque gray, not tinted */
+  --border:     #3D3F43;  /* ds-surface-overlay-pressed */
+  --border-med: #4A4C50;
+  --border-hi:  #5A5C61;
+
+  /* Subtle status backgrounds — ADS solid soft tokens */
+  --rose-subtle:  #42221F;  /* ds-background-danger */
+  --rose-border:  #6A3530;
+  --green-subtle: #28311B;  /* ds-background-success */
+  --amber-subtle: #3A2C1F;  /* ds-background-warning */
+  --dim-subtle:   #2B2C2F;
+
+  /* Hover — subtle brand tint */
+  --hover:     rgba(102, 157, 241, 0.08);
+  --hover-med: rgba(102, 157, 241, 0.14);
+}
+
+/* ── Helpdesk Dark theme ─────────────────────────────────────────────────────
+   Derived from Helpdesk's exposed Syncfusion tokens (--color-sf-*):
+   brand #7e56d8 + their own dark surfaces (bg-primary-solid #0c111d,
+   toast-bg #101828, tour-link-bg-btn #161B26, tour-link-btn-border #333741). */
+html[data-theme="helpdesk-dark"] {
+  --bg:        #0c111d;  /* sf-bg-primary-solid */
+  --surface:   #101828;  /* sf-toast-bg / sf-text-primary on light = inverted */
+  --card:      #161B26;  /* sf-tour-link-bg-btn */
+  --card2:     #1C2433;
+
+  --accent:    #7e56d8;  /* sf-brand-primary */
+  --soft:      #9d76ed;  /* sf-fg-brand-secondary */
+  --glow:      rgba(126, 86, 216, 0.18);
+
+  --text:      #ffffff;
+  --muted:     #98A2B3;  /* sf-tour-tooltip-text / sf-fg-quinary */
+  --dim:       #667085;  /* sf-text-placeholder / sf-fg-quarterary */
+  --navy-hi:   #D6BBFB;  /* sf-utility-primary-light — purple emphasized text */
+
+  --green:     #17B26A;  /* sf-utility-success-500 */
+  --amber:     #FDB022;  /* sf-utility-warning-400 */
+  --rose:      #F04438;  /* sf-utility-error-500 */
+
+  --border:     #333741;  /* sf-tour-link-btn-border */
+  --border-med: #475467;  /* sf-fg-tertiary */
+  --border-hi:  #667085;
+
+  --rose-subtle:  rgba(240, 68, 56, 0.14);
+  --rose-border:  rgba(240, 68, 56, 0.32);
+  --green-subtle: rgba(23, 178, 106, 0.14);
+  --amber-subtle: rgba(253, 176, 34, 0.14);
+  --dim-subtle:   rgba(102, 112, 133, 0.55);
+
+  --hover:     rgba(126, 86, 216, 0.10);
+  --hover-med: rgba(126, 86, 216, 0.16);
+}
+
+html {
+  background: var(--bg);
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────────── */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dim) transparent;
+}
+
+/* Webkit (Chrome, Edge, Safari, Tauri WebView) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dim);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ── Playful module animations ──────────────────────────────────────────────── */
+
+@keyframes esFadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes esSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Fade/slide content in (results, cards, empty states). */
+.es-in { animation: esFadeInUp 0.25s ease both; }
+
+/* Stagger helper: add es-stagger to a parent; children fade in in sequence. */
+.es-stagger > * { animation: esFadeInUp 0.28s ease both; }
+.es-stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.es-stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.es-stagger > *:nth-child(3) { animation-delay: 0.10s; }
+.es-stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.es-stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.es-stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.es-stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.es-stagger > *:nth-child(8) { animation-delay: 0.30s; }
+
+.es-spin { animation: esSpin 0.7s linear infinite; }
+
+/* Press feedback for buttons that opt in. */
+.es-press { transition: transform 0.08s ease, filter 0.15s ease; }
+.es-press:active { transform: scale(0.96); }

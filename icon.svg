@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background: deep navy rounded square -->
+  <rect width="512" height="512" rx="100" fill="#0F1B2D"/>
+
+  <!-- ── Caduceus staff (vertical rod) ── -->
+  <rect x="244" y="120" width="24" height="300" rx="12" fill="#C9A84C"/>
+
+  <!-- ── Two entwined snakes ── -->
+  <!-- Snake 1 (left curl up, right curl down) -->
+  <path d="
+    M256 390
+    C210 370 195 340 220 310
+    C245 280 280 275 270 245
+    C260 215 220 210 230 180
+    C240 155 265 148 256 130
+  " fill="none" stroke="#4CAF50" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Snake 2 (mirror) -->
+  <path d="
+    M256 390
+    C302 370 317 340 292 310
+    C267 280 232 275 242 245
+    C252 215 292 210 282 180
+    C272 155 247 148 256 130
+  " fill="none" stroke="#388E3C" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- Snake heads (left) -->
+  <ellipse cx="222" cy="186" rx="13" ry="9" fill="#4CAF50" transform="rotate(-30 222 186)"/>
+  <circle cx="218" cy="182" r="3" fill="#1B5E20"/>
+  <!-- Snake tongue left -->
+  <path d="M213 180 L205 176 M205 176 L202 172 M205 176 L202 180" stroke="#E53935" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Snake heads (right) -->
+  <ellipse cx="290" cy="186" rx="13" ry="9" fill="#388E3C" transform="rotate(30 290 186)"/>
+  <circle cx="294" cy="182" r="3" fill="#1B5E20"/>
+  <!-- Snake tongue right -->
+  <path d="M299 180 L307 176 M307 176 L310 172 M307 176 L310 180" stroke="#E53935" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- ── Top wings ── -->
+  <!-- Wing left -->
+  <path d="M250 128 C230 118 185 95 155 115 C140 124 148 140 165 135 C180 130 200 128 244 138 Z"
+        fill="#E8D48B"/>
+  <!-- Wing left inner shading -->
+  <path d="M250 128 C230 120 192 102 168 120 C158 128 165 138 180 134 C200 129 225 128 244 136 Z"
+        fill="#C9A84C"/>
+
+  <!-- Wing right -->
+  <path d="M262 128 C282 118 327 95 357 115 C372 124 364 140 347 135 C332 130 312 128 268 138 Z"
+        fill="#E8D48B"/>
+  <!-- Wing right inner shading -->
+  <path d="M262 128 C282 120 320 102 344 120 C354 128 347 138 332 134 C312 129 287 128 268 136 Z"
+        fill="#C9A84C"/>
+
+  <!-- ── Caduceus orb (center top knot) ── -->
+  <circle cx="256" cy="128" r="16" fill="#E8D48B"/>
+  <circle cx="256" cy="128" r="10" fill="#C9A84C"/>
+  <circle cx="256" cy="128" r="5" fill="#0F1B2D"/>
+
+  <!-- ── Bottom tip ── -->
+  <path d="M244 418 L256 440 L268 418 Z" fill="#C9A84C"/>
+</svg>

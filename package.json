@@ -1,0 +1,43 @@
+{
+  "name": "ahiyakawo",
+  "version": "3.0.7",
+  "dependencies": {
+    "@tauri-apps/api": "2.5.0",
+    "@tauri-apps/plugin-process": "^2.3.1",
+    "@tauri-apps/plugin-shell": "2.2.1",
+    "@tauri-apps/plugin-updater": "2",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "axios": "^1.6.0",
+    "jszip": "^3.10.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tauri-pty": "^0.2.1",
+    "web-vitals": "^5.0.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.5.0",
+    "react-scripts": "^5.0.1"
+  },
+  "scripts": {
+    "start": "BROWSER=none PORT=1986 react-scripts start",
+    "build": "react-scripts build",
+    "tauri": "tauri",
+    "tauri:dev:x11": "WEBKIT_DISABLE_COMPOSITING_MODE=1 GDK_BACKEND=x11 tauri",
+    "tauri:dev": "WEBKIT_DISABLE_COMPOSITING_MODE=1 GDK_BACKEND=x11 tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+# Rust / Tauri
+src-tauri/target
+src-tauri/.cargo/
+src-tauri/gen/
+
+# Node / React
+node_modules
+node_modules/*
+build/
+
+# Secrets & local config
+.env
+.env.local
+
+# HAR captures — may contain credentials/cookies; keep local only
+hars/
+*.xlsx
+
+# Editor / OS
+.DS_Store
+*.log
