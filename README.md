@@ -15,6 +15,9 @@ Built with [Tauri 2](https://tauri.app/) (Rust) and [React 18](https://react.dev
 
 ---
 
+<img width="480" height="256" alt="image" src="https://github.com/user-attachments/assets/4a12f533-8ea8-4d65-9c3b-ef60378e0d5a" />
+
+
 ## Overview
 
 Ahiyakawo is a native desktop application for operations and IT teams that manage a
